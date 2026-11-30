@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, type ReactNode } from "react";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import { AwardIcon, BriefcaseIcon, GraduationCapIcon } from "./icons";
@@ -169,27 +171,108 @@ function SectionHeading({
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-800 bg-zinc-900 text-blue-400">
           {icon}
         </span>
-        <h3 className="text-xl font-bold text-zinc-50">{children}</h3>
+        <h3 className="flow-title text-xl font-bold text-zinc-50">
+          {children}
+        </h3>
       </div>
     </Reveal>
   );
 }
 
 export default function ResumeSection() {
+  useEffect(() => {
+    const blocks = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-resume-block]"),
+    );
+    const timelines = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-timeline]"),
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            blocks.forEach((b) => b.removeAttribute("data-active"));
+            entry.target.setAttribute("data-active", "");
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    blocks.forEach((b) => observer.observe(b));
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const scrollY = window.scrollY;
+      const docH = document.documentElement.scrollHeight;
+      const start = vh * 0.6;
+      for (let i = 0; i < timelines.length; i++) {
+        const tl = timelines[i];
+        const fill = tl.querySelector<HTMLElement>("[data-timeline-fill]");
+        if (!fill) continue;
+        const rect = tl.getBoundingClientRect();
+        if (rect.height === 0) continue;
+
+        const tail = docH - (rect.bottom + scrollY);
+        const end =
+          i === timelines.length - 1 ? vh - tail : start;
+        const denom = start - end + rect.height;
+        const raw =
+          denom > 0
+            ? (start - rect.top) / denom
+            : (vh - rect.top) / rect.height;
+        const p = Math.min(1, Math.max(0, raw));
+        fill.style.height = `${(p * 100).toFixed(2)}%`;
+
+        const fillPx = p * rect.height;
+        for (const dot of tl.querySelectorAll<HTMLElement>(".dot")) {
+          const dRect = dot.getBoundingClientRect();
+          const reach = dRect.top - rect.top + dRect.height / 2;
+          if (fillPx >= reach) dot.setAttribute("data-lit", "");
+          else dot.removeAttribute("data-lit");
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <div className="space-y-10">
       <SectionHeader title="Resume" />
 
-      <div>
+      <div data-resume-block>
         <SectionHeading icon={<BriefcaseIcon className="h-5 w-5" />}>
           Experiencia
         </SectionHeading>
 
-        <ol className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800">
+        <ol
+          data-timeline
+          className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800"
+        >
+          <span
+            aria-hidden
+            data-timeline-fill
+            className="pointer-events-none absolute -left-px top-0 w-px bg-gradient-to-b from-blue-500/60 via-blue-400/50 to-blue-300/40"
+            style={{ height: "0%" }}
+          />
           {experiences.map((exp) => (
             <li key={exp.company}>
               <Reveal subtle className="relative pl-6">
-                <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
+                <span className="dot absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
                 <h4 className="text-base font-bold text-zinc-50">
                   {exp.company}
                 </h4>
@@ -254,16 +337,25 @@ export default function ResumeSection() {
         </ol>
       </div>
 
-      <div>
+      <div data-resume-block>
         <SectionHeading icon={<GraduationCapIcon className="h-5 w-5" />}>
           Educación
         </SectionHeading>
 
-        <ol className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800">
+        <ol
+          data-timeline
+          className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800"
+        >
+          <span
+            aria-hidden
+            data-timeline-fill
+            className="pointer-events-none absolute -left-px top-0 w-px bg-gradient-to-b from-blue-500/60 via-blue-400/50 to-blue-300/40"
+            style={{ height: "0%" }}
+          />
           {education.map((edu) => (
             <li key={edu.school}>
               <Reveal subtle className="relative pl-6">
-                <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
+                <span className="dot absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
                 <h4 className="text-base font-bold text-zinc-50">
                   {edu.school}
                 </h4>
@@ -279,16 +371,25 @@ export default function ResumeSection() {
         </ol>
       </div>
 
-      <div>
+      <div data-resume-block>
         <SectionHeading icon={<AwardIcon className="h-5 w-5" />}>
           Cursos y Certificaciones
         </SectionHeading>
 
-        <ol className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800">
+        <ol
+          data-timeline
+          className="relative ml-5 mt-7 list-none space-y-9 border-l border-zinc-800"
+        >
+          <span
+            aria-hidden
+            data-timeline-fill
+            className="pointer-events-none absolute -left-px top-0 w-px bg-gradient-to-b from-blue-500/60 via-blue-400/50 to-blue-300/40"
+            style={{ height: "0%" }}
+          />
           {courses.map((course) => (
             <li key={course.title}>
               <Reveal subtle className="relative pl-6">
-                <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
+                <span className="dot absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
                 <h4 className="text-base font-bold text-zinc-50">
                   {course.title}
                 </h4>

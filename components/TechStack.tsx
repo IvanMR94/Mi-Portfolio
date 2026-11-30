@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import FlowTitle from "./FlowTitle";
 import {
   siAngular,
   siCypress,
@@ -78,7 +79,9 @@ const technologies: { label: string; icon: ReactNode }[] = [
 export default function TechStack() {
   return (
     <div>
-      <h3 className="text-lg font-bold text-zinc-100">Tecnologías</h3>
+      <FlowTitle className="text-lg font-bold text-zinc-100">
+        Tecnologías
+      </FlowTitle>
       <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
         {technologies.map((tech, index) => (
           <Reveal key={tech.label} delay={index * 0.05}>

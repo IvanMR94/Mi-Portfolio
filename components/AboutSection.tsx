@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
+import FlowTitle from "./FlowTitle";
 import TechStack from "./TechStack";
 import { CheckIcon, CodeIcon, GitBranchIcon, ServerIcon } from "./icons";
 
@@ -65,7 +66,9 @@ export default function AboutSection() {
       </Reveal>
 
       <div className="pt-2">
-        <h3 className="text-lg font-bold text-zinc-100">Qué Hago?</h3>
+        <FlowTitle className="text-lg font-bold text-zinc-100">
+          Qué Hago?
+        </FlowTitle>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           {whatIDo.map((item, index) => {
             const Icon = item.icon;

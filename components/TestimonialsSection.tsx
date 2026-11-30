@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
+import FlowTitle from "./FlowTitle";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 
 type Testimonial = {
@@ -64,9 +65,9 @@ export default function TestimonialsSection() {
   return (
     <div className="space-y-4">
       <Reveal>
-        <h3 className="text-lg font-semibold tracking-normal text-zinc-200 sm:text-xl">
+        <FlowTitle className="text-lg font-semibold tracking-normal text-zinc-200 sm:text-xl">
           Lo que dicen mis compañeros
-        </h3>
+        </FlowTitle>
         <div className="mt-2 h-0.5 w-8 rounded-full bg-blue-500/70" />
       </Reveal>
 
