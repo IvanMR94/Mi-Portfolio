@@ -64,7 +64,7 @@ export default function TestimonialsSection() {
   return (
     <div className="space-y-4">
       <Reveal>
-        <h3 className="text-lg font-semibold tracking-tight text-zinc-200 sm:text-xl">
+        <h3 className="text-lg font-semibold tracking-normal text-zinc-200 sm:text-xl">
           Lo que dicen mis compañeros
         </h3>
         <div className="mt-2 h-0.5 w-8 rounded-full bg-blue-500/70" />

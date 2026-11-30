@@ -11,7 +11,7 @@ export default function SectionHeader({ title }: { title: string }) {
     <Reveal>
       <h2
         aria-label={title}
-        className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl"
+        className="text-2xl font-bold tracking-normal text-zinc-50 sm:text-3xl"
       >
         <span aria-hidden="true" className="letter-flip">
           {letters.map((char, i) => (

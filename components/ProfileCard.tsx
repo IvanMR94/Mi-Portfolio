@@ -77,7 +77,7 @@ export default function ProfileCard() {
         </div>
 
         <div className="min-w-0 flex-1 text-center lg:flex-none">
-          <h1 className="pr-5 text-xl font-bold tracking-tight text-zinc-50 sm:text-2xl lg:pr-0">
+          <h1 className="pr-5 text-xl font-bold tracking-normal text-zinc-50 sm:text-2xl lg:pr-0">
             Ivan Moreno
           </h1>
           <div className="mt-2 flex justify-center">
