@@ -2,18 +2,10 @@
 
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import Loader from "./Loader";
 
-type SmartImageProps = ImageProps & {
-  loaderSize?: "sm" | "md";
-};
+type SmartImageProps = ImageProps;
 
-export default function SmartImage({
-  loaderSize = "sm",
-  className = "",
-  alt,
-  ...props
-}: SmartImageProps) {
+export default function SmartImage({ className = "", alt, ...props }: SmartImageProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -25,19 +17,12 @@ export default function SmartImage({
   }, []);
 
   return (
-    <>
-      {!loaded && (
-        <span className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-blue-950">
-          <Loader size={loaderSize} />
-        </span>
-      )}
-      <Image
-        {...props}
-        ref={imgRef}
-        alt={alt}
-        className={`${className} transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
-        onLoad={() => setLoaded(true)}
-      />
-    </>
+    <Image
+      {...props}
+      ref={imgRef}
+      alt={alt}
+      className={`${className} transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+      onLoad={() => setLoaded(true)}
+    />
   );
 }

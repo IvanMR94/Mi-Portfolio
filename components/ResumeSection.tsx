@@ -6,36 +6,48 @@ import { AwardIcon, BriefcaseIcon, GraduationCapIcon } from "./icons";
 type ExperienceRole = {
   period: string;
   role: string;
+  intro?: string;
   bullets: string[];
+  highlight?: string;
   tags?: string[];
 };
 
 type Experience = {
   company: string;
   period: string;
+  location?: string;
+  summary?: string;
   roles: ExperienceRole[];
 };
 
 const experiences: Experience[] = [
   {
     company: "JGO Technology",
-    period: "Ago. 2026 — Actualidad · Remoto",
+    period: "Ago. 2026 — Nov. 2026 · Remoto",
+    location: "Córdoba, Argentina · Contrato de formación · 4 meses",
     roles: [
       {
-        period: "Ago. 2026 — Actualidad · Remoto",
+        period: "Ago. 2026 — Nov. 2026 · Remoto",
         role: "Desarrollador Web",
+        intro:
+          "Durante mi paso por JGO Technology participé en el desarrollo y mejora de su sitio web institucional, colaborando en la evolución de su presencia digital y en la comunicación de sus soluciones tecnológicas aplicadas al ámbito médico:",
         bullets: [
-          "Participación en proyectos de desarrollo web dentro de un entorno profesional, aplicando buenas prácticas de desarrollo, trabajo colaborativo y metodologías ágiles.",
-          "Desarrollo y mantenimiento de interfaces web, integración de tecnologías frontend y resolución de requerimientos orientados a la experiencia de usuario.",
+          "Colaboré en la renovación y optimización del sitio web corporativo utilizando WordPress, Elementor y Blocksy.",
+          "Trabajé en la estructura, diseño y organización de contenidos para mejorar la navegación y la experiencia de usuario (UX/UI).",
+          "Contribuí a mejorar la presentación digital de productos, servicios y soluciones de tecnología médica, impresión 3D y ortopedia.",
+          "Participé en la actualización de secciones institucionales, contenidos comerciales y recursos visuales para fortalecer la identidad de marca.",
+          "Implementé ajustes orientados al diseño responsive y la adaptación a dispositivos móviles.",
+          "Realicé auditorías con Google Lighthouse para evaluar rendimiento, accesibilidad, buenas prácticas y SEO, identificando oportunidades de mejora.",
+          "Colaboré en la optimización de contenidos y recursos para fortalecer la comunicación digital de la empresa.",
         ],
         tags: [
           "WordPress",
           "Elementor",
-          "HTML",
-          "CSS",
-          "JavaScript",
+          "Blocksy",
+          "UX/UI",
+          "Responsive",
+          "Lighthouse",
           "SEO",
-          "Accesibilidad web",
         ],
       },
     ],
@@ -184,6 +196,14 @@ export default function ResumeSection() {
                 <p className="mt-1 text-sm font-medium text-blue-500">
                   {exp.period}
                 </p>
+                {exp.location && (
+                  <p className="mt-0.5 text-xs text-zinc-500">{exp.location}</p>
+                )}
+                {exp.summary && (
+                  <p className="mt-2 text-sm italic leading-6 text-zinc-500">
+                    {exp.summary}
+                  </p>
+                )}
                 <div className="mt-3 space-y-5">
                   {exp.roles.map((r) => (
                     <div key={r.role}>
@@ -195,11 +215,24 @@ export default function ResumeSection() {
                         )}
                         {r.role}
                       </p>
+                      {r.intro && (
+                        <p className="mt-2 text-sm leading-6 text-zinc-400">
+                          {r.intro}
+                        </p>
+                      )}
                       <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-zinc-400 marker:text-blue-500">
                         {r.bullets.map((bullet) => (
                           <li key={bullet}>{bullet}</li>
                         ))}
                       </ul>
+                      {r.highlight && (
+                        <p className="mt-3 border-l-2 border-blue-500 bg-blue-500/5 py-2 pl-3 text-sm leading-6 text-zinc-300">
+                          <span className="font-semibold text-blue-400">
+                            Logro y aporte:{" "}
+                          </span>
+                          {r.highlight}
+                        </p>
+                      )}
                       {r.tags && r.tags.length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {r.tags.map((tag) => (

@@ -12,7 +12,7 @@ type Project = {
   description: string;
   tags: string[];
   deploy: string;
-  repo: string;
+  repo?: string;
   monogram: string;
   image?: string;
 };
@@ -39,6 +39,16 @@ const projects: Project[] = [
     repo: "https://github.com/IvanMR94/G10-Latam-Equipo22-NautiFlow",
     monogram: "NF",
     image: "/NautiFlow.jpg",
+  },
+  {
+    title: "JGO Technology",
+    category: "Frontend",
+    description:
+      "Renovación y optimización del sitio web institucional de JGO Technology (tecnología médica, impresión 3D y ortopedia): estructura, contenido y UX/UI con WordPress, Elementor y Blocksy, diseño responsive y auditorías de rendimiento, accesibilidad y SEO con Google Lighthouse.",
+    tags: ["WordPress", "Elementor", "Blocksy", "Responsive", "Lighthouse", "SEO"],
+    deploy: "https://jgotechnology.com/",
+    monogram: "JG",
+    image: "/JGO.jpg",
   },
 ];
 
@@ -86,16 +96,18 @@ function ProjectCard({ project }: { project: Project }) {
       <p className="mt-3 text-sm leading-6 text-zinc-400">
         {project.description}
       </p>
-      <a
-        href={project.repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
-      >
-        <GithubIcon className="h-4 w-4" />
-        Ver código en GitHub
-        <ExternalLinkIcon className="h-3.5 w-3.5" />
-      </a>
+      {project.repo && (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
+        >
+          <GithubIcon className="h-4 w-4" />
+          Ver código en GitHub
+          <ExternalLinkIcon className="h-3.5 w-3.5" />
+        </a>
+      )}
     </article>
   );
 }

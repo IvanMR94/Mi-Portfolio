@@ -24,7 +24,9 @@ export default function Portfolio() {
 
   const handleTabChange = (tab: Tab) => {
     setActive(tab);
-    mainRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   };
 
   return (

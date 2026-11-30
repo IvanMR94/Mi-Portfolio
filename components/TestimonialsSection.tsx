@@ -31,6 +31,18 @@ const testimonials: Testimonial[] = [
     text: "Tuve la oportunidad de compartir equipo con Iván en el desarrollo de NautiFlow dentro de la simulación de No Country. Destaco su compromiso y predisposición para sacar adelante el desarrollo del proyecto y asumir la presentación final del producto. Un compañero activo y resolutivo ante los plazos ajustados de la entrega.",
     image: "/Yamila.jpg",
   },
+  {
+    name: "Carlos Eduardo Balbastro",
+    role: "Frontend Developer | Full Stack Junior | Angular • TypeScript • Python • Django • DRF | WordPress • Elementor",
+    text: "Trabajar con Iván en el proyecto de JGO Technology fue una muy buena experiencia. Destaco su compromiso, predisposición para resolver problemas y buena energía en el trabajo en equipo. Un compañero muy recomendable para cualquier equipo de desarrollo.",
+    image: "/Carlos.jpg",
+  },
+  {
+    name: "Virginia García",
+    role: "Analista Funcional | Data | Power BI | JSON | API REST | SQL",
+    text: "Iván es un profesional con grandes habilidades no sólo en cuanto técnicas sino también de comunicación y trabajo en equipo. Siempre dispuesto a ayudar a los del equipo de trabajo, escuchando opiniones diferentes y sus decisiones siempre acordes a la meta del proyecto. Trabajar con él en el proyecto de JGO Technology fue de gran valor.",
+    image: "/Virginia.jpg",
+  },
 ];
 
 export default function TestimonialsSection() {
