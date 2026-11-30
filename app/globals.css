@@ -8,7 +8,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    Arial, sans-serif;
+  --font-heading: var(--font-rethink), ui-sans-serif, system-ui, -apple-system,
+    Arial, sans-serif;
 }
 
 html {
@@ -24,8 +27,16 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
-    Arial, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 ::selection {
@@ -609,12 +620,62 @@ body {
   animation: testimonial-enter 0.4s ease-out both;
 }
 
+/* Letter flip con destello azul para títulos de sección */
+@keyframes letter-flip {
+  0% {
+    opacity: 0;
+    transform: rotateX(-92deg);
+    color: #3b82f6;
+  }
+  45% {
+    color: #3b82f6;
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg);
+    color: #fafafa;
+  }
+}
+
+.letter-flip {
+  display: inline-block;
+  perspective: 500px;
+}
+
+.letter-flip > span {
+  display: inline-block;
+  transform-origin: bottom center;
+  animation: letter-flip 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes title-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.title-bar {
+  transform-origin: left center;
+  animation: title-bar 0.4s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-enter {
     animation: none;
   }
 
   .testimonial-enter {
+    animation: none;
+  }
+
+  .letter-flip > span {
+    animation: none;
+  }
+
+  .title-bar {
     animation: none;
   }
 
