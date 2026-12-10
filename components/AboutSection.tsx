@@ -73,8 +73,8 @@ export default function AboutSection() {
           {whatIDo.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.title} delay={index * 0.08}>
-                <div className="glow-card rounded-2xl border border-zinc-800/80 bg-[#121216] transition-colors hover:border-blue-500/40">
+              <Reveal key={item.title} delay={index * 0.08} className="h-full">
+                <div className="glow-card h-full rounded-2xl border border-zinc-800/80 bg-[#121216] transition-colors hover:border-blue-500/40">
                   <div className="glow-card-content flex flex-col items-center gap-4 rounded-xl bg-[#121216] p-6 text-center lg:flex-row lg:items-start lg:gap-5 lg:text-left">
                     <Icon className="h-8 w-8 shrink-0 text-blue-400" />
                     <div>

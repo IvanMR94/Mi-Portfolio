@@ -1,20 +1,24 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import SmartImage from "./SmartImage";
 import TestimonialsSection from "./TestimonialsSection";
 import { ExternalLinkIcon, EyeIcon, GithubIcon } from "./icons";
 
-type Category = "Frontend" | "Backend" | "Full Stack";
+type Category = "Frontend" | "Backend" | "Full Stack" | "Mobile";
 
 type Project = {
   title: string;
   category: Category;
   description: string;
   tags: string[];
-  deploy: string;
+  deploy?: string;
   repo?: string;
   monogram: string;
-  image?: string;
+  images: string[];
+  portrait?: boolean;
 };
 
 const projects: Project[] = [
@@ -27,7 +31,7 @@ const projects: Project[] = [
     deploy: "https://physaflow-report.vercel.app/reports/stranded-capacity-index",
     repo: "https://github.com/IvanMR94/Physaflow-report",
     monogram: "PF",
-    image: "/PhysaFlow.jpg",
+    images: ["/PhysaFlow.jpg", "/PhysaFlow2.jpg", "/PhysaFlow3.jpg"],
   },
   {
     title: "NautiFlow",
@@ -38,7 +42,7 @@ const projects: Project[] = [
     deploy: "https://proyecto-nautiflow-nocountry.vercel.app/",
     repo: "https://github.com/IvanMR94/G10-Latam-Equipo22-NautiFlow",
     monogram: "NF",
-    image: "/NautiFlow.jpg",
+    images: ["/NautiFlow.jpg", "/NautiFlow2.jpg", "/NautiFlow3.jpg"],
   },
   {
     title: "JGO Technology",
@@ -48,36 +52,146 @@ const projects: Project[] = [
     tags: ["WordPress", "Elementor", "Blocksy", "Responsive", "Lighthouse", "SEO"],
     deploy: "https://jgotechnology.com/",
     monogram: "JG",
-    image: "/JGO.jpg",
+    images: ["/JGO.jpg", "/JGO2.jpg", "/JGO3.jpg"],
+  },
+  {
+    title: "ConsorcioApp",
+    category: "Full Stack",
+    description:
+      "Plataforma integral para centralizar la administración y comunicación de consorcios: reclamos, expensas, avisos y bitácora digital con seguimiento de estados. Proyecto académico del ISPC con panel de administrador e inquilinos, backend en Django y frontend en Angular.",
+    tags: ["Django", "Angular", "MySQL", "Node.js", "Git", "GitHub"],
+    repo: "https://github.com/Fenix-Software-2026/ConsorcioApp",
+    monogram: "CA",
+    images: ["/ConsorcioApp1.jpg", "/ConsorcioApp2.jpg", "/ConsorcioApp3.jpg"],
+  },
+  {
+    title: "ConsorcioMobile",
+    category: "Mobile",
+    description:
+      "Versión Android de ConsorcioApp para llevar la gestión del consorcio al móvil: inicio de sesión con autenticación, panel de administrador para publicar, editar y borrar comunicados, y vista de residente con los avisos oficiales, integrada por API con el backend de la plataforma. Proyecto académico del ISPC desarrollado en Android Studio con Java y XML.",
+    tags: ["Android Studio", "Java", "XML", "Android SDK", "Git", "GitHub"],
+    repo: "https://github.com/Fenix-Software-2026/consorcioMobile",
+    monogram: "CM",
+    portrait: true,
+    images: [
+      "/ConsorcioMobile1.png",
+      "/ConsorcioMobile2.png",
+      "/ConsorcioMobile3.png",
+    ],
   },
 ];
 
+const ROTATE_MS = 5000;
+
+function ProjectCarousel({
+  title,
+  images,
+  paused,
+  portrait = false,
+}: {
+  title: string;
+  images: string[];
+  paused: boolean;
+  portrait?: boolean;
+}) {
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    images.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, [images]);
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry?.isIntersecting ?? false),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || hidden || images.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(
+      () => setActive((i) => (i + 1) % images.length),
+      ROTATE_MS,
+    );
+    return () => clearInterval(id);
+  }, [paused, inView, hidden, images.length]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-950 to-blue-950 ${
+        portrait
+          ? "transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          : ""
+      }`}
+    >
+      {images.map((src, index) => (
+        <div
+          key={src}
+          aria-hidden={index !== active}
+          className={`absolute inset-0 transition-opacity duration-[600ms] ease-in-out ${
+            index === active ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {portrait && (
+            <SmartImage
+              src={src}
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="scale-110 object-cover blur-xl"
+            />
+          )}
+          <SmartImage
+            src={src}
+            alt={title}
+            fill
+            sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className={portrait ? "object-contain" : "object-cover"}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
+  const [hovered, setHovered] = useState(false);
+  const href = project.deploy ?? project.repo ?? "#";
+
   return (
     <article>
       <a
-        href={project.deploy}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         className="group relative block overflow-hidden rounded-xl border border-zinc-800"
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-950 to-blue-950">
-          {project.image ? (
-            <SmartImage
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <span className="select-none text-5xl font-bold tracking-tight text-zinc-700 transition-colors duration-300 group-hover:text-zinc-600">
-                {project.monogram}
-              </span>
-            </div>
-          )}
-        </div>
+        <ProjectCarousel
+          title={project.title}
+          images={project.images}
+          paused={hovered}
+          portrait={project.portrait}
+        />
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/0 transition-colors duration-300 group-hover:bg-zinc-950/75">
           <span className="flex h-14 w-14 scale-90 items-center justify-center rounded-2xl border border-zinc-700/70 bg-zinc-900/90 text-blue-400 opacity-0 shadow-xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
             <EyeIcon className="h-6 w-6" />
